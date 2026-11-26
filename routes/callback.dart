@@ -16,6 +16,24 @@ Future<Response> onRequest(RequestContext context) async {
   final cookieHeader = context.request.headers[HttpHeaders.cookieHeader];
   final cookieId = _extractCookieValue(cookieHeader, config.cookieName);
 
+    final error = params['error'];
+  if (error != null) {
+    final transaction =
+        cookieId == null ? null : stores.consumeTransaction(cookieId);
+    if (transaction != null && transaction.state == returnedState) {
+      final ticket = stores.getTicket(transaction.ticketId);
+      if (ticket != null) {
+        ticket.status = TicketStatus.error;
+        ticket.errorMessage = 'eSignet: $error';
+        ticket.completedAt = DateTime.now();
+      }
+    }
+    return Response(
+      statusCode: 400,
+      body: 'eSignet devolvió un error: $error',
+    );
+  }
+
   if (code == null || returnedState == null) {
     return Response(
       statusCode: 400,
