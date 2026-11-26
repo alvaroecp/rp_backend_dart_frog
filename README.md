@@ -58,40 +58,6 @@ Rules:
 - A method that is not allowed returns `405`, except `OPTIONS`, which is answered with `204` (see above).
 - The responses carry CORS headers for a single origin (`ALLOWED_ORIGIN`, by default `http://localhost:4200`). A request that comes from another origin is still answered, but a BROWSER will not let its page read the response.
 
-Examples:
-
-`POST /api/login/start` → `200`:
-
-```json
-{
-  "ticket": "…",
-  "poll_secret": "…",
-  "login_url": "http://localhost:3005/app/login?ticket=…",
-  "expires_in": 300,
-  "interval": 2
-}
-```
-
-`GET /api/login/status` → `200`, depending on the status:
-
-```json
-{ "status": "pending", "expires_in": 241 }
-{ "status": "complete", "app_token": "…", "expires_in": 1800 }
-{ "status": "error", "error": "technical text with the reason" }
-```
-
-`GET /api/me` → `200`:
-
-```json
-{
-  "profile": { "sub": "…", "name": "…", "email": "…", "picture": "data:image/jpeg;base64,…" },
-  "sub": "…",
-  "acr": "mosip:idp:acr:generated-code",
-  "auth_time": 1700000000,
-  "session_expires_at": 1700001800
-}
-```
-
 ## Running
 
 Requirements:
